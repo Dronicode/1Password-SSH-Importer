@@ -1,0 +1,9 @@
+# SSH keys and secrets
+*.pem
+*.key
+*.pub
+secrets/
+
+# VS Code
+.vscode/
+*.code-workspace

@@ -101,7 +101,7 @@ Git needs this to know which key to use for your signature. Set this by adding `
     signingkey = ~/.ssh/id_ed25519_signing_keyname.pub
 
 [gpg]
-	format = ssh
+ format = ssh
 ```
 
 Then when making a commit, add the -S flag to sign it.
@@ -114,7 +114,7 @@ This is not needed if `commit.gpgsign = true` is in the gitconfig as that forces
 
 ```ini
 [commit]
-	gpgsign = true
+ gpgsign = true
 ```
 
 ### Verifying Signed Commits
@@ -151,7 +151,7 @@ Add `gpg.ssh.allowedSignersFile` to the gitconfig with the path to the file.
 
 ```ini
 [gpg.ssh]
-	allowedSignersFile = ~/.config/git/allowed_signers
+ allowedSignersFile = ~/.config/git/allowed_signers
 ```
 
 How to verify a signed commit or tag locally:

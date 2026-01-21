@@ -53,12 +53,10 @@ ssh-keygen -lf <(ssh-keygen -y -f ~/.ssh/id_ed25519_personal)
 ### Agent management
 
 - Start an agent in the current shell (one-off):
-
   - `eval "$(ssh-agent -s)"` — starts an agent and sets `SSH_AUTH_SOCK`/`SSH_AGENT_PID` in your shell.
   - `ssh-agent -t 1h` — run an agent where keys added with `ssh-add` have a default 1 hour lifetime.
 
 - Add and manage keys with `ssh-add`:
-
   - `ssh-add ~/.ssh/id_ed25519` — prompts for passphrase (if any) and adds the key to the agent.
   - `ssh-add -l` — lists identities currently loaded in the agent (or reports `The agent has no identities.`). If this command errors with "Error connecting to agent", the agent socket is not reachable.
   - `ssh-add -d <key>` — remove a single key; `ssh-add -D` removes all keys from the agent.
@@ -71,7 +69,6 @@ ssh-keygen -lf <(ssh-keygen -y -f ~/.ssh/id_ed25519_personal)
 ## Troubleshooting
 
 - Diagnosing agent connectivity:
-
   - `echo "$SSH_AUTH_SOCK"` — prints the path to the agent socket if set.
   - `[ -S "$SSH_AUTH_SOCK" ] && echo "socket OK" || echo "socket missing"` — test whether the socket path exists and is a socket.
   - `ss -xl | grep ssh-agent` — show unix sockets whose name contains `ssh-agent` (may show the path to the socket).
@@ -79,9 +76,7 @@ ssh-keygen -lf <(ssh-keygen -y -f ~/.ssh/id_ed25519_personal)
   - `stat -c '%U %G %a %n' "$SSH_AUTH_SOCK"` — check the socket owner, group and permissions. Expected user owner is you and mode is `srw-------` (socket readable/writable by owner only) on many systems.
 
 - Common failure modes found and resolutions:
-
   - Windows OpenSSH (`ssh.exe`) being used in WSL
-
     - Symptom: `ssh-add` or `ssh` fails to connect to the unix-domain socket in WSL because a Windows binary is being invoked.
     - Check if you have shell aliases that point to Windows binaries, such as `ssh = ssh.exe`.
     - Fix: ensure `/usr/bin` is earlier in your `$PATH` in WSL and remove or `unalias` any `ssh`/`ssh-add` aliases.
@@ -92,7 +87,6 @@ ssh-keygen -lf <(ssh-keygen -y -f ~/.ssh/id_ed25519_personal)
       ```
 
   - `XDG_RUNTIME_DIR` unset (agent envfile issues)
-
     - Symptom: scripts that write `$XDG_RUNTIME_DIR/ssh-agent.env` fail or the envfile is placed in an unexpected location.
     - Fix: set a sensible fallback for `XDG_RUNTIME_DIR` in your shell startup. If you use the envfile approach (only when systemd is not available), a minimal pattern is:
 
@@ -111,7 +105,6 @@ ssh-keygen -lf <(ssh-keygen -y -f ~/.ssh/id_ed25519_personal)
       ```
 
       Explanation:
-
       - `export XDG_RUNTIME_DIR=...` provides a default runtime directory when one is not set by the session manager.
       - `mkdir -p` creates it so the envfile can be written there.
       - If no socket is present, start a new `ssh-agent` and write its environment to `AGENT_ENV` so other shells can source it.
@@ -120,7 +113,6 @@ ssh-keygen -lf <(ssh-keygen -y -f ~/.ssh/id_ed25519_personal)
       Again: prefer systemd `ssh-agent.socket` when available; use this envfile pattern only when you need a fallback for non-systemd environments.
 
   - Multiple ssh-agent processes and mismatched socket
-
     - Fix: stop stray agents `pkill -u "$USER" -x ssh-agent` and let systemd manage the socket, or set `SSH_AUTH_SOCK` to the correct socket path.
 
   - `/proc/<pid>/environ` permission denied when trying to read env of agent
@@ -169,5 +161,5 @@ Tips:
 
 ## Links and References
 
-- ArchWiki: SSH Keys — https://wiki.archlinux.org/title/SSH_keys
+- ArchWiki: SSH Keys — <https://wiki.archlinux.org/title/SSH_keys>
 - OpenSSH `ssh`/`ssh-agent` man pages: `man ssh`, `man ssh-agent`, `man ssh-add`

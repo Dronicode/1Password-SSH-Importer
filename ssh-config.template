@@ -1,0 +1,26 @@
+# Email-based matching. Works in any existing repo wherever it is.
+
+# GitHub: Dronicode
+Match host github.com exec "[ $(git config user.email) = user@email.com ]"
+    IdentityFile ~/.ssh/id_ed25519_personal
+
+# GitHub: Work
+Match host github.com exec "[ $(git config user.email) = user@workemail.com ]"
+    IdentityFile ~/.ssh/id_ed25519_work
+
+# Path-based matching, works in any sub-dir in the given path, even if not currently a repo.
+
+# GitHub: Work
+Match host github.com exec "sh -c 'pwd | grep -q "^~/Development/Work"'"
+    IdentityFile ~/.ssh/id_ed25519_work
+
+# GitHub: Dronicode
+Match host github.com exec "sh -c 'pwd | grep -q "^~/Development" && ! pwd | grep -q "^~/Development/Work"'"
+    IdentityFile ~/.ssh/id_ed25519_personal
+
+# Global, host block for github.com
+Host github.com
+    HostName github.com
+    User git
+    IdentitiesOnly yes
+    AddKeysToAgent yes

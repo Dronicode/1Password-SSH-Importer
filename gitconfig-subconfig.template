@@ -1,0 +1,14 @@
+
+[user]
+	name = Dronicode
+	email = user@email.com
+	signingkey = ~/.ssh/id_ed25519_personal_sign.pub
+
+[gpg.ssh]
+	allowedSignersFile = ~/.config/git/allowed_signers_personal
+
+[url "git@github.com:"]
+	insteadOf = https://github.com/
+
+[url "git@gitlab.com:"]
+	insteadOf = https://gitlab.com/

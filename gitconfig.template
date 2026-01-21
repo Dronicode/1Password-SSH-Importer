@@ -1,0 +1,15 @@
+
+[init]
+	defaultBranch = main
+
+[gpg]
+	format = ssh
+
+[commit]
+	gpgsign = true
+
+[includeIf "gitdir:~/Development/Personal/**"]
+	path = ~/.config/git/.gitconfig_personal
+
+[includeIf "gitdir:~/Development/Work/**"]
+	path = ~/.config/git/.gitconfig_work
